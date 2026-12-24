@@ -32,11 +32,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: 3.12
+          cache: 'pip'
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements/requirements.lint.txt
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install flake8==7.1.1
+          pip install -r ./backend/requirements/requirements.lint.txt
           pip install -r ./backend/requirements.txt
 
       - name: Test with flake8 and Django tests
